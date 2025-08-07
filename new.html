@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrove - Gamified Learning Platform</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+/* ==== UNIVERSAL RESET ==== */
+body { margin:0; font-family: 'Manrope', sans-serif; }
+
+/* ==== HEADER CONTAINER ==== */
+.resp-header {
+  position: relative;
+  /* min-height: 80px; */
+  /* width: 100vw; */
+  /* background: #fff; */
+  z-index: 20;
+  box-sizing: border-box;
+}
+
+/* ==== LOGO ==== */
+.logo {
+  position: absolute;
+  left: 25px;
+  top: -12px;
+  z-index: 18;
+}
+.logo img { width: 155px; max-width:45vw; }
+@media (max-width: 768px) {
+  .logo { left: 22px; top: -5px; }
+  .logo img { width: 100px; }
+}
+@media (max-width: 480px) {
+  .logo { left: 7px; top: 0px; }
+  .logo img { width: 73px; }
+}
+
+/* ==== LOGIN BUTTON === */
+.animated-button {
+  position: absolute;
+  right: 40px;
+  top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 32px;
+  border: 4px solid transparent;
+  font-size: 16px;
+  background-color: white;
+  border-radius: 100px;
+  font-weight: 600;
+  color: #4361ee;
+  box-shadow: 0 0 0 2px #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 18;
+}
+.animated-button svg {
+  position: absolute;
+  width: 24px;
+  fill: #1f387e;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .arr-1 { right: 16px; }
+.animated-button .arr-2 { left: -25%; }
+.animated-button .circle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px; height: 20px;
+  background-color: #4361ee;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button .text {
+  position: relative; z-index: 1;
+  transform: translateX(0px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.animated-button:hover { box-shadow: 0 0 0 12px transparent; color: white; border-radius: 12px; }
+.animated-button:hover .arr-1 { right: -25%; }
+.animated-button:hover .arr-2 { left: 16px; }
+.animated-button:hover .text { transform: translateX(0px); }
+.animated-button:hover svg { fill: white; }
+.animated-button:active { scale: 0.95; box-shadow: 0 0 0 4px #4361ee; }
+.animated-button:hover .circle { width: 220px; height: 220px; opacity: 1; }
+@media (max-width: 768px) {
+  .animated-button { right: 100px; top: 14px; padding: 9px 19px; font-size: 14.5px;}
+}
+@media (max-width: 480px) {
+  .animated-button { right: 60px; top: 12px; font-size:12.8px; padding:7px 11px;}
+}
+
+/* ==== HAMBURGER ==== */
+.hamburger {
+  display: none;
+  position: absolute;
+  right: 150px;
+  top: 17px;
+  background: none;
+  border: none;
+  font-size: 2.2rem;
+  color: #4361ee;
+  z-index: 30;
+  cursor: pointer;
+  border-radius:7px;
+}
+@media (max-width: 768px) { .hamburger { display: block; right: 10px;} }
+@media (max-width: 480px) { .hamburger { font-size:1.75rem; top: 15px; right: 10px;} }
+
+/* ==== NAVIGATION MENU ==== */
+.options {
+  position: absolute;
+  left: 0; right: 0;
+  top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  z-index: 15;
+  width: 100%;
+}
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: center;
+  align-items: start;
+  padding: 1.2em;
+  position: relative;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 2em;
+  box-shadow: 0 5px 15px #7ddddf22;
+  font-weight: 600;
+  scale: 1;
+  transition: scale 0.2s;
+  margin-top: .2em;
+}
+.menu li a {
+  font-size: 1.08rem;
+  color: #1a3a78;
+  font-family: 'Manrope', sans-serif;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.menu li a:hover {
+  color: #2376ff;
+  text-shadow: 0 1px 5px #baeaffaa;
+}
+
+/* ==== RESPONSIVE: TABLET ==== */
+@media (max-width: 768px) {
+  .resp-header { min-height: 65px;}
+  .options {
+    position: fixed;
+    top: 62px;
+    left: 0;
+    width: 100vw;
+    pointer-events: none;
+    justify-content: flex-start;
+    z-index: 29;
+  }
+  .menu {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 92vw;
+    max-width: 370px;
+    padding: 2em 1.3em;
+    border-radius: 0 0 2.5em 2.5em;
+    margin: 0 auto;
+    gap: 1.15em;
+    scale: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: relative;
+    top: 0;
+    left: 0;
+    box-shadow: 0 10px 30px #32c6e147;
+    transition: scale 0.25s, opacity 0.18s;
+  }
+  .menu.open {
+    scale: 1;
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+/* ==== RESPONSIVE: MOBILE (sm, 480px) ==== */
+@media (max-width: 480px) {
+  .resp-header { min-height:52px;}
+  .options { top: 50px; }
+  .menu {
+    width: 99vw;
+    padding: 1.2em 0.6em;
+    max-width: 98vw;
+    border-radius: 0 0 1.2em 1.2em;
+    font-size: 15.5px;
+    gap: .93em;
+  }
+  .menu li a { font-size: 0.97rem; }
+}
+
+/* Extra: Prevent text selection trips on hamburger tap on mobile */
+.hamburger, .animated-button, .menu, .logo { user-select: none; -webkit-user-select: none; }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background-color: white;
+            padding: 60px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: #f8f9fa;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .feature-desc {
+            color: var(--gray);
+        }
+        
+        /* Modules Section */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .module-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .module-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .module-title {
+            font-size: 1.3rem;
+        }
+        
+        .module-body {
+            padding: 1.5rem;
+        }
+        
+        .module-desc {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .module-topics {
+            list-style: none;
+        }
+        
+        .module-topics li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .module-topics i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+        
+        /* Badges Section */
+        .badges {
+            background-color: #f8f9fa;
+        }
+        
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .badge-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        
+        .badge-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .badge-img:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .badge-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .badge-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Why Choose Us Section */
+        .why-us {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .why-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .why-content p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .benefit-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .benefit-text p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .leaderboard {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .leaderboard-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--dark);
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .leaderboard-rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: 700;
+        }
+        
+        .rank-1 {
+            background-color: #ffd700;
+            color: white;
+        }
+        
+        .rank-2 {
+            background-color: #c0c0c0;
+            color: white;
+        }
+        
+        .rank-3 {
+            background-color: #cd7f32;
+            color: white;
+        }
+        
+        .rank-other {
+            background-color: #e9ecef;
+            color: var(--gray);
+        }
+        
+        .leaderboard-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        .leaderboard-name {
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .leaderboard-xp {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Journey Section */
+        .journey-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .journey-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--light-gray);
+            transform: translateX(-50%);
+        }
+        
+        .journey-step {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .journey-step:last-child {
+            margin-bottom: 0;
+        }
+        
+        .step-content {
+            width: calc(50% - 2rem);
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-left {
+            margin-right: auto;
+            text-align: right;
+        }
+        
+        .step-right {
+            margin-left: auto;
+            text-align: left;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .step-desc {
+            color: var(--gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            color: #adb5bd;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .why-us {
+                grid-template-columns: 1fr;
+            }
+            
+            .journey-step {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 4rem;
+            }
+            
+            .step-content {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+            
+            .step-number {
+                position: relative;
+                margin-bottom: 1rem;
+                transform: none;
+                left: auto;
+            }
+            
+            .journey-line {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .modules-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Allows horizontal scrolling on mobile */
+    padding-bottom: 20px; /* Space for scrollbar */
+}
+
+.module-card {
+    min-width: 250px; /* Minimum width for each card */
+    flex: 1; /* Allows cards to grow equally */
+}
+
+/* For larger screens */
+@media (min-width: 1024px) {
+    .modules-grid {
+        overflow-x: visible; /* Disable scrolling on desktop */
+    }
+    .module-card {
+        min-width: auto; /* Reset minimum width */
+    }
+}
+
+/* Hide scrollbar but keep functionality */
+.modules-grid::-webkit-scrollbar {
+    height: 5px;
+}
+.modules-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.modules-grid::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+/* Chatbot Toggle Button (Floating Icon) */
+#chat-toggle-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+#chat-toggle-button:hover {
+    transform: scale(1.1);
+}
+
+/* Style for the image inside the button */
+#chat-toggle-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==== CHATBOT WIDGET STYLES ==== */
+#ai-chat-widget {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    max-width: 90vw;
+    height: 500px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 998;
+    /* Hide by default */
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#ai-chat-widget.open {
+    /* Show when open */
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#ai-chat-widget header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#ai-chat-widget h1 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+#close-chat-button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#chat-box {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Styles for user, AI, and loading messages */
+.message {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    max-width: 80%;
+    line-height: 1.4;
+}
+.user-message {
+    background-color: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+.ai-message, .ai-error-message {
+    background-color: var(--light-gray);
+    color: var(--dark);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+.loading-message {
+    align-self: flex-start;
+}
+.loader {
+  width: 25px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #555;
+  border-right-color: #0000;
+  animation: l1 1s infinite linear;
+}
+@keyframes l1 {to{transform: rotate(1turn)}}
+
+
+#input-area {
+    display: flex;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#user-input {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+#send-button {
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#send-button:hover {
+    background-color: var(--secondary);
+}
+
+/* ==== THEME AND COLOR VARIABLES ==== */
+:root {
+    /* Light Mode Colors (Default) */
+    --page-background: #f8f9fa;
+    --card-background: #ffffff;
+    --text-primary: #1a1a2e;
+    --border-color: #e9ecef;
+}
+
+body.dark-mode {
+    /* Dark Mode Colors */
+    --page-background: #0a0e1a;
+    --card-background: #1a1a2e;
+    --text-primary: #e0e0e0;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Apply a smooth transition to the body */
+body {
+    background-color: var(--page-background);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* ==== FLOATING THEME TOGGLE SWITCH ==== */
+.theme-switcher {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+}
+
+#theme-toggle {
+    display: none; /* The checkbox is hidden */
+}
+
+/* This styles the visible circle button */
+#theme-toggle + label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 50%; /* Makes it a circle */
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    font-size: 22px;
+    color: var(--text-primary);
+}
+
+#theme-toggle + label:hover {
+    transform: scale(1.1);
+}
+
+/* By default (in light mode), show the SUN icon */
+#theme-toggle + label::before {
+    content: '\f185'; /* Font Awesome unicode for sun */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+/* In dark mode, change icon to a MOON */
+body.dark-mode #theme-toggle + label::before {
+    content: '\f186'; /* Font Awesome unicode for moon */
+}
+
+    </style>
+</head>
+<body>
+ <div class="resp-header"> 
+  <div class="logo">
+    <img src="logo-removebg-preview.png" alt="STlogo">
+  </div>
+  <button class="hamburger" id="menu-toggle" aria-label="Open navigation">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <button class="animated-button">
+    <a href="./LoginSkillTrove.html"><span class="text">L O G I N</span></a>
+</button>
+
+  <button class="animated-button">
+    <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+      </svg>
+    <a href="LoginSkillTrove.html"><span class="text">L O G I N</span></a>
+    <span class="circle"></span>
+    <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+      </svg>
+  </button>
+  <div class="options">
+    <ul class="menu" id="responsive-menu">
+      <li><a href="new.html">TroveGate</a></li>
+      <li><a href="aboutpage.html">About Us</a></li>
+      <li><a href="index.html">Skill Quest</a></li>
+      <li><a href="quizarena.html">Quiz Arena</a></li>
+       <li><a href="aimodel.html">Ai Assistance</a></li>
+      <li><a href="lastFile1.html">MyVault</a></li>
+      <li><a href="community.html">Community</a></li>  
+    </ul>
+  </div>
+</div>
+<button id="chat-toggle-button" aria-label="Open AI Assistant">
+    <img src="chatbot.jpg" alt="AI Chatbot Icon">
+</button>
+
+<div id="ai-chat-widget">
+    <header>
+        <h1>MasterControl AI</h1>
+        <button id="close-chat-button" aria-label="Close Chat">×</button>
+    </header>
+    <div id="chat-box">
+    </div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Ask a question...">
+        <button id="send-button" aria-label="Send Message"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 data-aos="fade-up">Master Your <span class="text-gradient">Placement Skills</span></h1>
+            <p data-aos="fade-up" data-aos-delay="100">Gamified learning platform to help you ace your campus placements and competitive exams with confidence.</p>
+            <div class="hero-buttons" data-aos="fade-up" data-aos-delay="200">
+                <a href="#" class="btn btn-primary">Start Learning</a>
+                </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-number" id="stat-paths">10+</div>
+                    <div class="stat-label">Skill Paths</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" id="stat-modules">40+</div>
+                    <div class="stat-label">Interactive Modules</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" id="stat-quizzes">90+</div>
+                    <div class="stat-label">Quizzes Taken</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" id="stat-learners">100+</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Explore Our Features</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Designed to make your learning journey effective, engaging and rewarding</p>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Personalized Paths</h3>
+                    <p class="feature-desc">AI-powered learning paths tailored to your goals and skill level for maximum efficiency.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="feature-title">Gamified Learning</h3>
+                    <p class="feature-desc">Earn XP, unlock achievements and climb leaderboards to stay motivated.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Real-time Analytics</h3>
+                    <p class="feature-desc">Track your progress with detailed performance reports and heatmaps.</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Community Support</h3>
+                    <p class="feature-desc">Connect with peers, join study groups and get help from mentors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section class="section" id="modules">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Comprehensive Modules</h2>
+        <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Master all the skills needed for placement success</p>
+        
+        <div class="modules-grid">
+            <div class="module-card" data-aos="fade-up">
+                <div class="module-header">
+                    <div class="module-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="module-title">Aptitude</h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-desc">Sharpen your quantitative and analytical skills with interactive lessons.</p>
+                    <ul class="module-topics">
+                        <li><i class="fas fa-check-circle"></i> Number Systems</li>
+                        <li><i class="fas fa-check-circle"></i> Percentages & Ratios</li>
+                        <li><i class="fas fa-check-circle"></i> Time, Speed & Distance</li>
+                        <li><i class="fas fa-check-circle"></i> Data Interpretation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="module-header" style="background-color: #14b8a6;">
+                    <div class="module-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="module-title">Reasoning</h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-desc">Develop critical thinking and problem-solving abilities.</p>
+                    <ul class="module-topics">
+                        <li><i class="fas fa-check-circle"></i> Blood Relations</li>
+                        <li><i class="fas fa-check-circle"></i> Syllogisms</li>
+                        <li><i class="fas fa-check-circle"></i> Seating Arrangements</li>
+                        <li><i class="fas fa-check-circle"></i> Coding-Decoding</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="module-header" style="background-color: #f97316;">
+                    <div class="module-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h3 class="module-title">Verbal Ability</h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-desc">Enhance your communication skills and English proficiency.</p>
+                    <ul class="module-topics">
+                        <li><i class="fas fa-check-circle"></i> Sentence Correction</li>
+                        <li><i class="fas fa-check-circle"></i> Para Jumbles</li>
+                        <li><i class="fas fa-check-circle"></i> Reading Comprehension</li>
+                        <li><i class="fas fa-check-circle"></i> Vocabulary Building</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="module-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="module-header" style="background-color: #8b5cf6;">
+                    <div class="module-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="module-title">Technical</h3>
+                </div>
+                <div class="module-body">
+                    <p class="module-desc">Master core technical concepts for your domain.</p>
+                    <ul class="module-topics">
+                        <li><i class="fas fa-check-circle"></i> Programming Fundamentals</li>
+                        <li><i class="fas fa-check-circle"></i> Data Structures</li>
+                        <li><i class="fas fa-check-circle"></i> DBMS Concepts</li>
+                        <li><i class="fas fa-check-circle"></i> OOP Principles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="section badges" id="badges">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Earn Rewards</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Unlock achievements and showcase your progress</p>
+            
+            <div class="badges-grid">
+                <div class="badge-card" data-aos="fade-up">
+                    <img src="number_ninja-removebg-preview.png" alt="Number Ninja Badge" class="badge-img">
+                    <h3 class="badge-title">Number Ninja</h3>
+                    <p class="badge-desc">Completed first aptitude quiz with 90%+ score</p>
+                </div>
+                
+                <div class="badge-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="logic_luminary-removebg-preview.png" alt="Logic Master Badge" class="badge-img">
+                    <h3 class="badge-title">Logic Master</h3>
+                    <p class="badge-desc">Solved 50+ reasoning problems correctly</p>
+                </div>
+                
+                <div class="badge-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="verbal_voyager-removebg-preview.png" alt="Word Wizard Badge" class="badge-img">
+                    <h3 class="badge-title">Word Wizard</h3>
+                    <p class="badge-desc">Learned 100+ new vocabulary words</p>
+                </div>
+                
+                <div class="badge-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="code_cadet-removebg-preview.png" alt="Top Performer Badge" class="badge-img">
+                    <h3 class="badge-title">Top Performer</h3>
+                    <p class="badge-desc">Ranked in top 10 on leaderboard</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="why-us">
+        <div class="container">
+            <div class="why-us">
+                <div class="why-content" data-aos="fade-right">
+                    <h2>Why Choose <span class="text-gradient">SkillTrove</span>?</h2>
+                    <p>We're revolutionizing the way students prepare for placements with our unique approach.</p>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Adaptive Learning</h4>
+                            <p>Our AI adjusts difficulty based on your performance to maximize learning efficiency.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Placement-Ready</h4>
+                            <p>Content curated from actual placement tests of top companies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="benefit-text">
+                            <h4>Gamification</h4>
+                            <p>Earn rewards, complete challenges and stay motivated throughout your journey.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard" data-aos="fade-left">
+                    <h3 class="leaderboard-title">Top Learners</h3>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank rank-1">1</div>
+                        <!-- <img src="https://via.placeholder.com/40" alt="User" class="leaderboard-avatar"> -->
+                        <div class="leaderboard-name">Prashanth</div>
+                        <div class="leaderboard-xp">15,230 XP</div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank rank-2">2</div>
+                        <!-- <img src="https://via.placeholder.com/40" alt="User" class="leaderboard-avatar"> -->
+                        <div class="leaderboard-name">Eshani</div>
+                        <div class="leaderboard-xp">14,880 XP</div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank rank-3">3</div>
+                        <!-- <img src="https://via.placeholder.com/40" alt="User" class="leaderboard-avatar"> -->
+                        <div class="leaderboard-name">Gupta</div>
+                        <div class="leaderboard-xp">14,510 XP</div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank rank-other">4</div>
+                        <!-- <img src="https://via.placeholder.com/40" alt="User" class="leaderboard-avatar"> -->
+                        <div class="leaderboard-name">Sriram</div>
+                        <div class="leaderboard-xp">13,950 XP</div>
+                    </div>
+                    
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank rank-other">5</div>
+                        <!-- <img src="https://via.placeholder.com/40" alt="User" class="leaderboard-avatar"> -->
+                        <div class="leaderboard-name">Vamsi</div>
+                        <div class="leaderboard-xp">13,200 XP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="journey">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Your Success Journey</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Follow our proven path to placement success</p>
+            
+            <div class="journey-container">
+                <div class="journey-line"></div>
+                
+                <div class="journey-step" data-aos="fade-right">
+                    <div class="step-content step-left">
+                        <h3 class="step-title">Choose Your Path</h3>
+                        <p class="step-desc">Select your target companies and skill areas to focus on.</p>
+                    </div>
+                    <div class="step-number">1</div>
+                </div>
+                
+                <div class="journey-step" data-aos="fade-left">
+                    <div class="step-number">2</div>
+                    <div class="step-content step-right">
+                        <h3 class="step-title">Learn & Practice</h3>
+                        <p class="step-desc">Complete interactive lessons and challenges with instant feedback.</p>
+                    </div>
+                </div>
+                
+                <div class="journey-step" data-aos="fade-right">
+                    <div class="step-content step-left">
+                        <h3 class="step-title">Compete & Improve</h3>
+                        <p class="step-desc">Test your skills in live quizzes and track your progress.</p>
+                    </div>
+                    <div class="step-number">3</div>
+                </div>
+                
+                <div class="journey-step" data-aos="fade-left">
+                    <div class="step-number">4</div>
+                    <div class="step-content step-right">
+                        <h3 class="step-title">Get Placed</h3>
+                        <p class="step-desc">Ace your interviews and land your dream job!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">Skill<span>Trove</span></div>
+                    <p>Gamified learning platform to help students master placement skills and land their dream jobs.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-container">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#modules">Modules</a></li>
+                        <li><a href="#why-us">Why Us</a></li>
+                        <li><a href="#journey">Journey</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-container">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Placement Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-container">
+                    <h3 class="footer-title">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SkillTrove. All rights reserved.</p>
+            </div>
+        </div>
+</footer>
+<div class="theme-switcher">
+    <input type="checkbox" id="theme-toggle">
+    <label for="theme-toggle"></label>
+</div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Responsive menu JS
+        const menuBtn = document.getElementById('menu-toggle');
+        const menu = document.getElementById('responsive-menu');
+        menuBtn.addEventListener('click', () => {
+          menu.classList.toggle('open');
+          if (menu.classList.contains('open')) document.body.style.overflow = 'hidden';
+          else document.body.style.overflow = '';
+        });
+        menu.querySelectorAll('a').forEach(link=>{
+          link.addEventListener('click', ()=>{
+            if(window.innerWidth <= 768) {
+              menu.classList.remove('open');
+              document.body.style.overflow = '';
+            }
+          });
+        });
+        window.addEventListener('resize',()=>{
+          if(window.innerWidth > 768) {
+            menu.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        });
+        
+        // Initialize AOS library for scroll animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // --- STATS COUNTER ---
+        document.addEventListener('DOMContentLoaded', function () {
+            // The list of stats you want to animate
+            const statsToAnimate = [
+                { id: 'stat-paths', value: 10 },
+                { id: 'stat-modules', value: 40 },
+                { id: 'stat-quizzes', value: 90 },
+                { id: 'stat-learners', value: 100 }
+            ];
+
+            // This function animates a single number
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const current = Math.floor(progress * (end - start) + start);
+                    obj.innerHTML = current + '+';
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        // Ensure the final value is set correctly
+                        obj.innerHTML = end + '+';
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // This watches for when the stats section becomes visible on screen
+            const statsSection = document.querySelector('.stats');
+            
+            if (statsSection) {
+                const observer = new IntersectionObserver((entries) => {
+                    // When the section is visible, start the animations
+                    if (entries[0].isIntersecting) {
+                        statsToAnimate.forEach(stat => {
+                            const el = document.getElementById(stat.id);
+                            if (el) {
+                                animateValue(el, 0, stat.value, 1500);
+                            }
+                        });
+                        // Stop watching after the animation has run once
+                        observer.unobserve(statsSection);
+                    }
+                }, {
+                    threshold: 0.2 // Animation triggers when 20% of the section is visible
+                });
+
+                // Tell the observer to start watching the stats section
+                observer.observe(statsSection);
+            }
+        });
+
+        // --- SCRIPT FOR CHATBOT FUNCTIONALITY ---
+        const chatToggleButton = document.getElementById('chat-toggle-button');
+        const closeChatButton = document.getElementById('close-chat-button');
+        const chatWidget = document.getElementById('ai-chat-widget');
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        // --- Toggle Chat Widget Visibility ---
+        if (chatToggleButton && chatWidget) {
+            chatToggleButton.addEventListener('click', () => {
+                chatWidget.classList.toggle('open');
+            });
+        }
+        if (closeChatButton && chatWidget) {
+            closeChatButton.addEventListener('click', () => {
+                chatWidget.classList.remove('open');
+            });
+        }
+
+        // --- Your Chatbot's Gemini API Logic ---
+        const API_KEY = "AIzaSyBS7z4U-SqHdpmWwkgZdD191b2EunpWYBc"; // IMPORTANT: Replace with your actual API Key
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+        let chatHistory = [
+            { role: "user", parts: [{ text: "You are a helpful assistant for the SkillTrove platform." }] },
+            { role: "model", parts: [{ text: "Understood! I am MasterControl AI, ready to help users with their placement preparation questions on SkillTrove." }] }
+        ];
+
+        const addMessage = (text, sender) => {
+            const messageElement = document.createElement('div');
+            if (sender === 'loading') {
+                messageElement.classList.add('message', 'loading-message');
+                messageElement.innerHTML = '<div class="loader"></div>';
+            } else {
+                messageElement.classList.add('message', `${sender}-message`);
+                messageElement.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            }
+            chatBox.appendChild(messageElement);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        };
+
+        const removeLoadingMessage = () => {
+            const loadingElement = chatBox.querySelector('.loading-message');
+            if (loadingElement) loadingElement.remove();
+        };
+
+        const handleSendMessage = async () => {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            userInput.value = '';
+            addMessage('', 'loading');
+
+            chatHistory.push({ role: "user", parts: [{ text: message }] });
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: chatHistory }),
+                });
+
+                if (!response.ok) {
+                    throw new Error("API request failed. Check your API Key and network.");
+                }
+                const data = await response.json();
+                
+                removeLoadingMessage();
+                const aiResponse = data.candidates[0].content.parts[0].text;
+                addMessage(aiResponse, 'ai');
+                chatHistory.push({ role: "model", parts: [{ text: aiResponse }] });
+
+            } catch (error) {
+                removeLoadingMessage();
+                addMessage("Sorry, something went wrong. Please try again.", 'ai-error');
+                console.error("Chatbot Error:", error);
+            }
+        };
+        
+        if (sendButton && userInput) {
+            sendButton.addEventListener('click', handleSendMessage);
+            userInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleSendMessage();
+            });
+        }
+        
+        addMessage('Hello! How can I assist you with your placement preparation today?', 'ai');
+
+        // --- SITE-WIDE THEME TOGGLE SCRIPT ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const themeToggle = document.getElementById('theme-toggle');
+
+            // This function applies the correct theme class to the body
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    if (themeToggle) themeToggle.checked = true;
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    if (themeToggle) themeToggle.checked = false;
+                }
+            };
+
+            // 1. Check localStorage when the page loads to remember the choice
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            applyTheme(savedTheme);
+
+            // 2. Add a listener to the toggle button to handle clicks
+            if (themeToggle) {
+                themeToggle.addEventListener('change', () => {
+                    const newTheme = themeToggle.checked ? 'dark' : 'light';
+                    
+                    // Save the new choice to localStorage so it's remembered on other pages
+                    localStorage.setItem('theme', newTheme);
+                    
+                    // Apply the new theme to the current page
+                    applyTheme(newTheme);
+                });
+            }
+        });
+    
+    </script>
+
+</body>
+</html>

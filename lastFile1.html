@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyVault - SkillTrove</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit-id.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            /* --- NEW GLOBAL PALETTE FOR DARK/LIGHT MODES --- */
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+
+
+            /* --- MAPPING OLD VARIABLES TO NEW PALETTE FOR DARK MODE --- */
+            --bg-main-dark: var(--dark);
+            --bg-card-dark: #0A0A0A; /* Keeping original for card to maintain contrast */
+            --text-primary-dark: var(--light);
+            --text-secondary-dark: var(--gray);
+            --text-accent-dark: var(--primary); /* Using primary for accent in dark mode */
+            --syntax-orange-dark: var(--warning); /* Using warning for syntax orange */
+            --aqua-blue-dark: var(--accent); /* Using accent for aqua blue */
+            --text-primary-dark-rgb: 248, 249, 250; /* RGB for var(--light) */
+            --hover-dark: var(--secondary); /* Using secondary for hover */
+            --leaderboard-bg-container-dark: var(--gray); /* Using gray for leaderboard container */
+            --leaderboard-item-bg-dark: var(--dark); /* Using dark for leaderboard item background */
+            --leaderboard-trophy-coin-color-dark: var(--warning); /* Using warning for trophy/coin color */
+
+
+            /* --- UPDATED LIGHT MODE COLORS (No changes needed, as previous updates already mapped these correctly) --- */
+            --bg-main-light: var(--light);
+            --bg-card-light: #FFFFFF;
+            --text-primary-light: var(--dark);
+            --text-secondary-light: var(--gray);
+            --text-accent-light: var(--primary);
+            --syntax-orange-light: var(--warning);
+            --aqua-blue-light: var(--accent);
+            --text-primary-light-rgb: 26, 26, 46; /* RGB for var(--dark) */
+            --hover-light: var(--secondary);
+            --leaderboard-bg-container-light: var(--light-gray);
+            --leaderboard-item-bg-light: #ffffff;
+            --leaderboard-trophy-coin-color-light: #DAA520; /* Keeping original gold as no direct match in new palette */
+
+            /* Transition Speed */
+            --transition-speed: 0.3s ease-in-out;
+
+            /* Gradient definitions (Unchanged - these define the specific metallic looks) */
+            --diamond-light: linear-gradient(135deg, #E0E0E0 0%, #FFFFFF 25%, #E0E0E0 50%, #FFFFFF 75%, #E0E0E0 100%);
+            --gold-light: linear-gradient(135deg, #FFD700 0%, #FFF8DC 25%, #FFD700 50%, #FFF8DC 75%, #FFD700 100%);
+            --silver-light: linear-gradient(135deg, #C0C0C0 0%, #F5F5F5 25%, #C0C0C0 50%, #F5F5F5 75%, #C0C0C0 100%);
+            --bronze-light: linear-gradient(135deg, #CD7F32 0%, #FAEBD7 25%, #CD7F32 50%, #FAEBD7 75%, #CD7F32 100%);
+            --diamond-dark: linear-gradient(135deg, #4F5D75 0%, #CED3DE 25%, #4F5D75 50%, #CED3DE 75%, #4F5D75 100%);
+            --gold-dark: linear-gradient(135deg, #DAA520 0%, #FFEFD5 25%, #DAA520 50%, #FFEFD5 75%, #DAA520 100%);
+            --silver-dark: linear-gradient(135deg, #A9A9A9 0%, #F0F0F0 25%, #A9A9A9 50%, #F0F0F0 75%, #A9A9A9 100%);
+            --bronze-dark: linear-gradient(135deg, #B87333 0%, #FFEBCD 25%, #B87333 50%, #FFEBCD 75%, #B87333 100%);
+        }
+
+        /* --- UPDATED body.light STYLES --- */
+        body.light {
+            --bg-main: var(--bg-main-light);
+            --bg-card: var(--bg-card-light);
+            --text-primary: var(--text-primary-light);
+            --text-secondary: var(--text-secondary-light);
+            --accent: var(--text-accent-light);
+            --hover: var(--hover-light);
+            --text-primary-rgb: var(--text-primary-light-rgb);
+
+            /* Leaderboard Specific for light mode */
+            --leaderboard-bg-container: var(--leaderboard-bg-container-light);
+            --leaderboard-item-bg: var(--leaderboard-item-bg-light);
+            --leaderboard-blue-accent: var(--aqua-blue-light);
+            --leaderboard-trophy-coin-color: var(--leaderboard-trophy-coin-color-light);
+        }
+
+        /* --- UPDATED body.dark STYLES --- */
+        body.dark {
+            --bg-main: var(--bg-main-dark);
+            --bg-card: var(--bg-card-dark);
+            --text-primary: var(--text-primary-dark);
+            --text-secondary: var(--text-secondary-dark);
+            --accent: var(--text-accent-dark);
+            --hover: var(--hover-dark);
+            --text-primary-rgb: var(--text-primary-dark-rgb);
+
+            /* Leaderboard Specific for dark mode */
+            --leaderboard-bg-container: var(--leaderboard-bg-container-dark);
+            --leaderboard-item-bg: var(--leaderboard-item-bg-dark);
+            --leaderboard-blue-accent: var(--aqua-blue-dark);
+            --leaderboard-trophy-coin-color: var(--leaderboard-trophy-coin-color-dark);
+        }
+
+        /* =============================================================== */
+        /* ALL STYLES BELOW THIS POINT ARE UNCHANGED FROM THE ORIGINAL CODE */
+        /* =============================================================== */
+
+        @keyframes shine-glow {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        body {
+            font-family: 'Segoe UI', 'manrope', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        header nav {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: auto;
+            padding: 15px 20px;
+            z-index: 1000;
+            background-color: transparent;
+            transition: background-color var(--transition-speed);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--accent);
+            transition: transform 0.3s ease, color var(--transition-speed);
+            padding: 5px;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(25deg) scale(1.1);
+        }
+
+        .navbar-actions .upgrade-btn {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #ddd;
+            transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+        }
+        .navbar-actions .upgrade-btn i {
+            color: var(--accent);
+        }
+
+        .navbar-actions .notification-icon,
+        .navbar-actions .settings-icon {
+            font-size: 18px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .navbar-actions .profile-icon img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+        
+        .my-vault-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 80px 20px 20px 20px;
+            background-color: transparent;
+            box-sizing: border-box;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding: 10px 0;
+            transition: color var(--transition-speed);
+        }
+        .breadcrumb a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color var(--transition-speed);
+        }
+        .breadcrumb i {
+            font-size: 10px;
+            vertical-align: middle;
+            margin: 0 5px;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed);
+        }
+        .breadcrumb .current-page {
+            font-weight: bold;
+            color: var(--text-primary);
+            transition: color var(--transition-speed);
+        }
+
+        .profile-card, .xp-coins-card, .submissions-heatmap-section, .badges-card, .leaderboard-card {
+            padding: 20px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            transition: background-color var(--transition-speed), color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .codechef-left-panel {
+            flex: 0 0 450px;
+            background-color: transparent;
+            box-sizing: border-box;
+        }
+
+        .profile-card {
+            padding-top: 30px;
+            padding-bottom: 30px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .profile-header-area {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .xp-coins-card {
+            text-align: center;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .xp-coins-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at center, rgba(var(--text-primary-rgb), 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            transition: background-image var(--transition-speed), opacity var(--transition-speed);
+        }
+
+        .xp-animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .xp-sparkle {
+            position: absolute;
+            background-color: var(--syntax-orange-dark); /* Default to dark, will be overridden by light */
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle-float 4s infinite ease-out;
+            pointer-events: none;
+            transform: translateX(-50%);
+        }
+
+        @keyframes sparkle-float {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(0) scale(0.2);
+            }
+            20% {
+                opacity: 0.7;
+                transform: translateX(-50%) translateY(calc(var(--sparkle-travel-y) * 0.2)) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(calc(-50% + var(--sparkle-drift-x))) translateY(var(--sparkle-travel-y)) scale(1);
+            }
+        }
+
+        body.light .xp-sparkle {
+            background-color: var(--syntax-orange-light);
+        }
+        body.dark .xp-sparkle {
+            background-color: var(--syntax-orange-dark);
+        }
+
+        .coins-display {
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes coin-glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        .xp-coin-icon {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease-in-out;
+            animation: coin-glow 2s ease-in-out infinite alternate;
+        }
+
+        .xp-coin-icon:hover {
+            transform: rotateY(10deg) scale(1.1);
+        }
+
+        .total-xp-coins-text,
+        .user-level-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--text-primary);
+            margin: 10px 0;
+            transition: color var(--transition-speed);
+            position: relative;
+            z-index: 2;
+        }
+
+        .total-xp-coins-text span,
+        .user-level-text span {
+            color: var(--accent);
+            transition: color var(--transition-speed);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer-placeholder {
+            background: linear-gradient(to right,
+                var(--bg-card) 8%,
+                var(--bg-main) 18%,
+                var(--bg-card) 33%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+            border-radius: 4px;
+        }
+
+        .heatmap-grid-container.loading .heatmap-cell {
+            background-color: var(--bg-main);
+            animation: none;
+        }
+
+        .heatmap-grid-container.loading .heatmap-cell.shimmer {
+            background: linear-gradient(to right,
+                var(--bg-main) 8%,
+                var(--bg-card) 18%,
+                var(--bg-main) 33%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        body.dark .shimmer-placeholder,
+        body.dark .heatmap-grid-container.loading .heatmap-cell.shimmer {
+            background: linear-gradient(to right,
+                var(--bg-card-dark) 8%,
+                #151515 18%,
+                var(--bg-card-dark) 33%);
+        }
+
+        .pfp-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 2px solid #eee;
+            flex-shrink: 0;
+        }
+        .pfp-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .pfp-container img[src*="default-pfp"],
+        .pfp-container img[src*="placeholder.com"] {
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            font-size: 2.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .user-details-summary {
+            flex-grow: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .user-details-summary h3 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-primary);
+            transition: color var(--transition-speed);
+        }
+        .edit-profile-action {
+            display: flex;
+            gap: 10px;
+        }
+        .edit-profile-action .edit-btn,
+        .edit-profile-action .share-btn {
+            color: var(--text-secondary);
+            font-size: 16px;
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        .edit-profile-action .edit-btn:hover,
+        .edit-profile-action .share-btn:hover {
+            color: var(--accent);
+        }
+
+        .profile-info-grid {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            transition: border-color var(--transition-speed);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--text-primary);
+            transition: color var(--transition-speed);
+        }
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: var(--text-primary);
+            min-width: 120px;
+            transition: color var(--transition-speed);
+        }
+        .info-value {
+            flex-grow: 1;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed);
+        }
+        .info-row .edit-btn.small {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-left: 10px;
+            transition: color var(--transition-speed);
+        }
+        .info-row .edit-btn.small:hover {
+            color: var(--accent);
+        }
+        .flag-icon {
+            width: 18px;
+            height: 12px;
+            vertical-align: middle;
+        }
+        .view-details {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 5px;
+            transition: color var(--transition-speed);
+        }
+        .view-details:hover {
+            text-decoration: underline;
+        }
+
+        .codechef-main-layout-wrapper {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .codechef-right-panel {
+            flex: 1;
+            min-width: 550px;
+            background-color: transparent;
+            box-sizing: border-box;
+        }
+
+        .submissions-heatmap-section h3,
+        .badges-card .badges-header h3,
+        .leaderboard-card h3 {
+            margin-top: 0;
+            font-size: 15px;
+            color: var(--text-primary);
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            transition: color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .heatmap-controls {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .heatmap-controls select {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 13px;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .heatmap-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15px, 1fr));
+            grid-auto-rows: 15px;
+            gap: 5px;
+            padding: 5px;
+            background-color: var(--bg-main);
+            border-radius: 4px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            transition: background-color var(--transition-speed);
+        }
+
+        .heatmap-cell {
+            width: auto;
+            height: 15px;
+            background-color: #ebedf0;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.1s ease-in-out;
+        }
+
+        body.light .level-0 { background-color: #ebedf0; }
+        body.dark .level-0 { background-color: #1a1a1a; }
+        .level-1 { background-color: #9be9a8; }
+        .level-2 { background-color: #40c463; }
+        .level-3 { background-color: #30a14e; }
+        .level-4 { background-color: #216e39; }
+
+        .heatmap-tooltip {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+            bottom: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .heatmap-cell:hover .heatmap-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .badges-card .badges-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            transition: border-color var(--transition-speed);
+        }
+        .badges-card .badges-header .share-btn-top {
+            color: var(--text-secondary);
+            font-size: 16px;
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        .badges-card .badges-header .share-btn-top:hover {
+            color: var(--accent);
+        }
+
+        .badges-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            background-color: var(--bg-main);
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+        .badge-item:hover {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .badge-item.locked-badge {
+            opacity: 0.6;
+            filter: grayscale(80%);
+        }
+
+        .badge-icon img {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+        .badge-details {
+            flex-grow: 1;
+        }
+        .badge-details p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            transition: color var(--transition-speed);
+        }
+        .badge-name {
+            font-weight: bold;
+        }
+        .badge-progress, .badge-likes {
+            color: var(--text-secondary);
+            font-size: 12px;
+            transition: color var(--transition-speed);
+        }
+        .badge-download {
+            color: var(--accent);
+            font-size: 16px;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: color var(--transition-speed);
+        }
+        .badge-download:hover {
+            color: var(--accent);
+        }
+
+        .leaderboard-card {
+            padding: 20px;
+            text-align: center;
+            overflow: hidden; 
+        }
+        .leaderboard-card h3 {
+            text-align: left;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            /* Using the --text-primary variable for consistency */
+            color: var(--text-primary); 
+        }
+
+        .leaderboard-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--leaderboard-item-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out, background-color var(--transition-speed);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .leaderboard-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-size: 300% auto;
+            animation: shine-glow 2s linear infinite;
+            opacity: 0; 
+            transition: opacity var(--transition-speed);
+        }
+
+        .leaderboard-item.rank-1::before,
+        .leaderboard-item.rank-2::before,
+        .leaderboard-item.rank-3::before,
+        .leaderboard-item.rank-4::before {
+            opacity: 1;
+        }
+
+        .leaderboard-item.rank-1::before {
+            background: var(--diamond-dark);
+        }
+        body.light .leaderboard-item.rank-1::before {
+            background: var(--diamond-light);
+        }
+
+        .leaderboard-item.rank-2::before {
+            background: var(--gold-dark);
+        }
+        body.light .leaderboard-item.rank-2::before {
+            background: var(--gold-light);
+        }
+
+        .leaderboard-item.rank-3::before {
+            background: var(--silver-dark);
+        }
+        body.light .leaderboard-item.rank-3::before {
+            background: var(--silver-light);
+        }
+
+        .leaderboard-item.rank-4::before {
+            background: var(--bronze-dark);
+        }
+        body.light .leaderboard-item.rank-4::before {
+            background: var(--bronze-light);
+        }
+
+        .leaderboard-item .leaderboard-player-name,
+        .leaderboard-item .leaderboard-coin-display,
+        .leaderboard-item .leaderboard-coin-count,
+        .leaderboard-item .rank-circle,
+        .leaderboard-item .leaderboard-trophy-image {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Adjusted text color for readability on gradient backgrounds in dark mode */
+        body.dark .leaderboard-item.rank-1 .leaderboard-player-name,
+        body.dark .leaderboard-item.rank-2 .leaderboard-player-name,
+        body.dark .leaderboard-item.rank-3 .leaderboard-player-name,
+        body.dark .leaderboard-item.rank-4 .leaderboard-player-name {
+            color: black;
+        }
+        /* Adjusted rank circle background for readability on gradient backgrounds in dark mode */
+        body.dark .leaderboard-item.rank-1 .rank-circle,
+        body.dark .leaderboard-item.rank-2 .rank-circle,
+        body.dark .leaderboard-item.rank-3 .rank-circle,
+        body.dark .leaderboard-item.rank-4 .rank-circle {
+            color: #1A1A1A;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Adjusted text color for readability on gradient backgrounds in light mode */
+        body.light .leaderboard-item.rank-1 .leaderboard-player-name,
+        body.light .leaderboard-item.rank-2 .leaderboard-player-name,
+        body.light .leaderboard-item.rank-3 .leaderboard-player-name,
+        body.light .leaderboard-item.rank-4 .leaderboard-player-name {
+            color: var(--text-primary-light); /* Ensure text is visible on light gradients */
+        }
+        /* Adjusted rank circle background for readability on gradient backgrounds in light mode */
+        body.light .leaderboard-item.rank-1 .rank-circle,
+        body.light .leaderboard-item.rank-2 .rank-circle,
+        body.light .leaderboard-item.rank-3 .rank-circle,
+        body.light .leaderboard-item.rank-4 .rank-circle {
+            color: #fff; /* Ensure rank number is visible */
+            background-color: rgba(var(--text-primary-light-rgb), 0.8); /* Use a semi-transparent primary text color */
+        }
+
+
+        .leaderboard-item:hover {
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        .rank-circle {
+            background-color: var(--leaderboard-blue-accent);
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .rank-circle.trophy-rank {
+            background-color: transparent;
+        }
+
+        .leaderboard-trophy-image {
+            width: 50px;
+            height: 50px;
+            margin-right: 2px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .leaderboard-player-name {
+            color: var(--text-primary);
+            font-size: 1em;
+            font-weight: 600;
+            flex-grow: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: left;
+            transition: color var(--transition-speed);
+        }
+
+        .leaderboard-coin-display {
+            display: flex;
+            align-items: center;
+            background-color: var(--leaderboard-blue-accent);
+            border-radius: 20px;
+            padding: 6px 12px;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+
+        .leaderboard-coin-image {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        .leaderboard-coin-count {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .leaderboard-view-more {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1em;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color var(--transition-speed);
+        }
+
+        .leaderboard-view-more:hover {
+            text-decoration: underline;
+            color: var(--hover);
+        }
+
+        @media (max-width: 992px) {
+            .codechef-main-layout-wrapper {
+                flex-direction: column;
+            }
+
+            .codechef-left-panel,
+            .codechef-right-panel {
+                flex: 0 0 auto;
+                width: 100%;
+                min-width: unset;
+            }
+
+            .codechef-right-panel {
+                flex: 1;
+                min-width: unset;
+                background-color: transparent;
+                box-sizing: border-box;
+            }
+
+            .heatmap-grid-container {
+                grid-auto-rows: 12px;
+                gap: 1px;
+                padding: 8px;
+            }
+            .heatmap-cell {
+                width: auto;
+                height: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header nav {
+                padding: 10px 15px;
+            }
+
+            .my-vault-container {
+                padding: 60px 15px 15px 15px;
+            }
+
+            .profile-card,
+            .xp-coins-card,
+            .submissions-heatmap-section,
+            .badges-card,
+            .leaderboard-card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .heatmap-grid-container {
+                grid-auto-rows: 8px;
+                gap: 1px;
+            }
+            .heatmap-cell {
+                height: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            
+        }
+    </style>
+</head>
+<body class="dark">
+    <header>
+        <nav>
+            <div class="navbar-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" id="themeIcon">🌙</button>
+                <a href="#" class="profile-icon"><img src="default_pfppic.png" alt="User PFP"></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="my-vault-container">
+        <div class="breadcrumb">
+            <a href="new.html">Home</a> <i class="fas fa-chevron-right"></i>
+            <a href="lastFile1.html">MyVault</a> <i class="fas fa-chevron-right"></i>
+            <span class="current-page" id="breadcrumb-username">SkillSeeker24</span>
+        </div>
+
+        <div class="codechef-main-layout-wrapper">
+            <aside class="codechef-left-panel">
+                <section class="profile-card">
+                    <div class="profile-header-area">
+                        <div class="pfp-container">
+                            <img id="user-pfp" src="default_pfppic.png" alt="Profile Picture">
+                        </div>
+                        <div class="user-details-summary">
+                            <h3 id="username-display">SkillSeeker24</h3>
+                            <div class="edit-profile-action">
+                                <a href="#" class="edit-btn"><i class="fas fa-pencil-alt"></i></a>
+                                <a href="#" class="share-btn"><i class="fas fa-share-alt"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Username:</span>
+                            <span class="info-value" id="username-full">SkillSeeker24</span>
+                            <a href="#" class="edit-btn small"><i class="fas fa-pencil-alt"></i></a>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Country:</span>
+                            <span class="info-value">
+                                <img src="india flag.png" alt="India Flag" class="flag-icon"> India
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Student/Professional:</span>
+                            <span class="info-value">Other</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="xp-coins-card">
+                    <div class="coins-display">
+                        <img src="XP_Coin_Stacks1.png" alt="XP Coins" class="xp-coin-icon">
+                    </div>
+                    <p class="total-xp-coins-text">Total XP Coins = <span id="total-xp-coins-value">0</span></p>
+                    <p class="user-level-text">Level = <span id="user-level-value">0</span></p>
+                    <div class="xp-animation-container" id="xpAnimationContainer"></div>
+                </section>
+
+                <section class="leaderboard-card">
+                    <h3>Top Players</h3>
+                    <ul class="leaderboard-list" id="leaderboard-list-short">
+                        <li class="leaderboard-item shimmer-placeholder"></li>
+                        <li class="leaderboard-item shimmer-placeholder"></li>
+                        <li class="leaderboard-item shimmer-placeholder"></li>
+                    </ul>
+                    <a href="full_leaderboard.html" class="leaderboard-view-more">View More Players <i class="fas fa-arrow-right"></i></a>
+                </section>
+            </aside>
+
+            <div class="codechef-right-panel">
+                <section class="submissions-heatmap-section">
+                    <h3>Submissions Heat Map</h3>
+                    <div class="heatmap-controls">
+                        <select id="heatmap-timeframe-selector">
+                            <option value="6months">Last 6 Months</option>
+                            <option value="1year">Last 1 Year</option>
+                            <option value="alltime">All Time</option>
+                        </select>
+                    </div>
+                    <div class="heatmap-grid-container" id="heatmap-grid-container">
+                        </div>
+                </section>
+
+                <section class="badges-card">
+                    <div class="badges-header">
+                        <h3>Badges</h3>
+                        <a href="#" class="share-btn-top"><i class="fas fa-share-alt"></i></a>
+                    </div>
+                    <div class="badges-list" id="badges-list">
+                        <div class="badge-item">
+                            <div class="badge-icon"><img src="placeholder_badge_1.png" alt="Badge"></div>
+                            <div class="badge-details">
+                                <p class="badge-name">Newcomer Badge</p>
+                                <p class="badge-progress">Achieved for completing first problem.</p>
+                                <p class="badge-likes">150 Likes</p>
+                            </div>
+                            <a href="#" class="badge-download"><i class="fas fa-download"></i></a>
+                        </div>
+                        <div class="badge-item locked-badge">
+                            <div class="badge-icon"><img src="placeholder_badge_locked.png" alt="Locked Badge"></div>
+                            <div class="badge-details">
+                                <p class="badge-name">Pro Solver (Locked)</p>
+                                <p class="badge-progress">Solve 100 problems to unlock.</p>
+                                <p class="badge-likes">0 Likes</p>
+                            </div>
+                            <a href="#" class="badge-download"><i class="fas fa-lock"></i></a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    // Theme Toggle Script
+    const body = document.body;
+    const themeIcon = document.getElementById("themeIcon");
+
+    function setTheme(mode) {
+      body.classList.remove("light", "dark");
+      body.classList.add(mode);
+      themeIcon.innerHTML = mode === "light" ? '🌞' : '🌙';
+      localStorage.setItem("theme", mode);
+    }
+
+    window.onload = function () {
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      setTheme(savedTheme);
+    };
+
+    function toggleTheme() {
+        const newTheme = body.classList.contains("dark") ? "light" : "dark";
+        setTheme(newTheme);
+    }
+
+    // XP Card Animation Script
+    document.addEventListener('DOMContentLoaded', () => {
+        const xpAnimationContainer = document.getElementById('xpAnimationContainer');
+        if (xpAnimationContainer) { // Check if the container exists
+            const numberOfSparkles = 20;
+
+            function createSparkle() {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('xp-sparkle');
+
+                const size = Math.random() * 10 + 5;
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+
+                const startX = Math.random() * 100;
+                sparkle.style.left = `${startX}%`;
+
+                const startY = Math.random() * 120;
+                sparkle.style.top = `${startY}%`;
+
+                sparkle.style.animationDelay = `${Math.random() * 4}s`;
+
+                sparkle.style.setProperty('--sparkle-drift-x', `${(Math.random() - 0.5) * 80}px`);
+                const travelDistance = -(Math.random() * 150 + 150);
+                sparkle.style.setProperty('--sparkle-travel-y', `${travelDistance}px`);
+
+                sparkle.addEventListener('animationend', () => {
+                    sparkle.remove();
+                    createSparkle();
+                });
+
+                xpAnimationContainer.appendChild(sparkle);
+            }
+
+            for (let i = 0; i < numberOfSparkles; i++) {
+                createSparkle();
+            }
+        }
+    });
+    </script>
+
+    <script src="myvault.js"></script>
+    <script src="heatmap.js"></script>
+</body>
+</html>

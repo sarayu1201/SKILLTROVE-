@@ -1,0 +1,103 @@
+[
+    {
+        "rank": 1,
+        "name": "EliteCoder",
+        "coins": 25000,
+        "isTopPlayer": true
+    },
+    {
+        "rank": 2,
+        "name": "CodeMaster_X",
+        "coins": 21000
+    },
+    {
+        "rank": 3,
+        "name": "AlgorithmAce",
+        "coins": 18500
+    },
+    {
+        "rank": 4,
+        "name": "DebugPro",
+        "coins": 15000
+    },
+    {
+        "rank": 5,
+        "name": "SkillSeeker24",
+        "coins": 12000
+    },
+    {
+        "rank": 6,
+        "name": "LogicLion",
+        "coins": 11500
+    },
+    {
+        "rank": 7,
+        "name": "DataDynamo",
+        "coins": 10800
+    },
+    {
+        "rank": 8,
+        "name": "ScriptSage",
+        "coins": 9900
+    },
+    {
+        "rank": 9,
+        "name": "BugBountyHunter",
+        "coins": 9100
+    },
+    {
+        "rank": 10,
+        "name": "PixelPioneer",
+        "coins": 8500
+    },
+    {
+        "rank": 11,
+        "name": "WebWhiz",
+        "coins": 8000
+    },
+    {
+        "rank": 12,
+        "name": "FrontendPhenom",
+        "coins": 7500
+    },
+    {
+        "rank": 13,
+        "name": "BackendBoss",
+        "coins": 7000
+    },
+    {
+        "rank": 14,
+        "name": "CloudCommander",
+        "coins": 6500
+    },
+    {
+        "rank": 15,
+        "name": "CyberSentinel",
+        "coins": 6000
+    },
+    {
+        "rank": 16,
+        "name": "TechTitan",
+        "coins": 5800
+    },
+    {
+        "rank": 17,
+        "name": "BinaryBlazer",
+        "coins": 5500
+    },
+    {
+        "rank": 18,
+        "name": "CodeComposer",
+        "coins": 5200
+    },
+    {
+        "rank": 19,
+        "name": "SolutionSeeker",
+        "coins": 4900
+    },
+    {
+        "rank": 20,
+        "name": "DevDominator",
+        "coins": 4700
+    }
+]

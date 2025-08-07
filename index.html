@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Quest</title>
+    
+    <!-- Links to Shared Styles and Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --dark-bg: #1a1a2e; 
+            --light-bg: #f0f0f0;
+            --dark-text: #e0e0e0;
+            --light-text: #111;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            transition: background-color 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 120px; /* Space for the fixed header */
+        }
+
+        header .main-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        body.dark-mode .card:hover {
+             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+        }
+
+        .icon-container.aptitude { background: linear-gradient(45deg, #ff6b6b, #f06595); }
+        .icon-container.verbal { background: linear-gradient(45deg, #74c0fc, #a5d8ff); }
+        .icon-container.logical { background: linear-gradient(45deg, #63e6be, #96f2d7); }
+        .icon-container.coding { background: linear-gradient(45deg, #fcc419, #ffd43b); }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .learn-more-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary);
+            color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .learn-more-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .learn-more-btn i {
+            margin-left: 8px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Placeholder for the main navigation header -->
+    <header id="main-header"></header>
+
+    <!-- Placeholder for the floating theme toggle -->
+    <div id="floating-widgets-container"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">Skill Quest</h1>
+        </header>
+
+        <main class="cards-container">
+            <!-- Card 1: Aptitude -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-image">
+                        <div class="icon-container aptitude">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-title">Aptitude</h2>
+                        <a href="aptitude.html" class="learn-more-btn">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Verbal Ability -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-image">
+                        <div class="icon-container verbal">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-title">Verbal Ability</h2>
+                        <a href="verbal-ability.html" class="learn-more-btn">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Logical Reasoning -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-image">
+                        <div class="icon-container logical">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-title">Logical Reasoning</h2>
+                        <a href="logical-reasoning.html" class="learn-more-btn">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Coding -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="card-image">
+                        <div class="icon-container coding">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-title">Coding</h2>
+                        <a href="coding.html" class="learn-more-btn">
+                            Learn More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Link to the shared script file -->
+    <script src="scripts.js"></script>
+</body>
+</html>

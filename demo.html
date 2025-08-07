@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit & Loss - Skill Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="profit-loss-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="demo-styles.css">
+</head>
+<body>
+    <!-- <a href="aptitude.html" class="back-btn" style="position: absolute; top: 24px; left: 24px; z-index: 3000;"> <i class="fas fa-arrow-left"></i> Back to Aptitude </a> -->
+    <div class="layout-container">
+        <aside class="sidebar">
+                 <div class="sidebar-header">
+                <a href="aptitude.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Aptitude
+                </a>
+                <h2 class="sidebar-title">Profit & Loss Tutorial</h2>
+                <p class="last-updated">Last Updated: 17 Jan, 2025</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <label class="nav-item active" data-section="videos-blog">
+                        <input type="radio" name="section" value="videos-blog" checked style="display: none;">
+                        <div class="nav-header">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Videos and Blog</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="nav-section">
+                    <label class="nav-item" data-section="important-terms">
+                        <input type="radio" name="section" value="important-terms" style="display: none;">
+                        <div class="nav-header">
+                            <i class="fas fa-book"></i>
+                            <span>Important Terms</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="nav-section">
+                    <label class="nav-item" data-section="important-formulae">
+                        <input type="radio" name="section" value="important-formulae" style="display: none;">
+                        <div class="nav-header">
+                            <i class="fas fa-calculator"></i>
+                            <span>Important Formulae</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-item locked" data-section="quick-tips">
+                        <div class="nav-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Quick Tips and Tricks</span>
+                            <i class="fas fa-lock lock-icon"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-item locked" data-section="question-variety">
+                        <div class="nav-header">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Question Variety</span>
+                            <i class="fas fa-lock lock-icon"></i>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-voice-select">
+                <label for="voiceSelect" class="voice-label">Select Voice</label>
+                <select id="voiceSelect" class="voice-select">
+                    <option value="">Select Voice</option>
+                </select>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="content-title"><span class="glitch">Profit & Loss</span> Tutorial</h1>
+                <div class="content-actions"></div>
+            </header>
+            <div id="modules-container">
+                <!-- Videos and Blog -->
+                <section id="videos-blog-content" class="content-section active">
+                    <div class="section-intro">
+                        <p><span class="glitch">Profit and Loss</span> is a <strong>fundamental topic</strong> in <strong>quantitative aptitude</strong> used to understand business transactions, calculations in competitive exams, and real-world financial scenarios. It helps in calculating the <strong>gain or loss percentage</strong> when goods are bought and sold.</p>
+                        <ul>
+                            <li>Learn how to quickly determine profit or loss in any transaction.</li>
+                            <li>Understand the impact of discounts, markups, and taxes on profit/loss.</li>
+                            <li>Master shortcut tricks for solving exam questions efficiently.</li>
+                            <li>Explore real-life applications in business and investments.</li>
+                        </ul>
+                    </div>
+
+                    <div class="video-container">
+                        <h3>Learn Profit & Loss - Video Tutorial</h3>
+                        <div class="video-wrapper">
+                            <iframe 
+                                width="100%" 
+                                height="400" 
+                                src="https://www.youtube.com/embed/T2odvmxqi1I" 
+                                title="Profit and Loss Tutorial" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="video-description">This comprehensive video covers all the basics of Profit and Loss calculations with practical examples. <br> <strong>Bonus:</strong> Includes tips for fast calculation and common mistakes to avoid.</p>
+                        <p class="video-extra">Recommended: <a href="https://www.cuemath.com/quantitative-aptitude/profit-and-loss/" target="_blank">Read this detailed blog on Profit & Loss</a> for more solved examples and practice problems.</p>
+                    </div>
+
+                    <div class="blog-content">
+                        <h3>Understanding Profit & Loss</h3>
+                        <p>Profit and Loss calculations are essential in business and competitive examinations. Understanding these concepts helps in:</p>
+                        <ul>
+                            <li>Making informed business decisions</li>
+                            <li>Solving quantitative aptitude problems</li>
+                            <li>Understanding market dynamics</li>
+                            <li>Calculating returns on investments</li>
+                            <li>Applying concepts to real-world scenarios like stock trading, retail, and entrepreneurship</li>
+                        </ul>
+                        <p>For more practice, check out: <a href="https://www.indiabix.com/aptitude/profit-and-loss/" target="_blank">IndiaBix Profit & Loss Questions</a></p>
+                        <button class="read-aloud-btn" data-state="idle" aria-label="Read blog content aloud">
+                            <i class="fas fa-play icon"></i>
+                            <i class="fas fa-pause icon"></i>
+                            <span>Read Aloud</span>
+                        </button>
+                    </div>
+                </section>
+                <!-- Important Terms -->
+                <section id="important-terms-content" class="content-section">
+                    <h2 class="glitch">Important Terms</h2>
+                    <div class="terms-grid">
+                        <div class="term-card">
+                            <h4>Cost Price (C.P.)</h4>
+                            <p>Price at which an article is purchased.</p>
+                        </div>
+                        <div class="term-card">
+                            <h4>Selling Price (S.P.)</h4>
+                            <p>Price at which an article is sold.</p>
+                        </div>
+                        <div class="term-card">
+                            <h4>Profit/Gain</h4>
+                            <p>The seller is said to be in profit, if selling price (S.P.) is greater than cost price (C.P.)</p>
+                        </div>
+                        <div class="term-card">
+                            <h4>Loss</h4>
+                            <p>The seller is said to be in loss, if selling price (S.P.) is lesser than cost price (C.P.)</p>
+                        </div>
+                    </div>
+                    <button class="read-aloud-btn" data-state="idle" aria-label="Read important terms aloud">
+                        <i class="fas fa-play icon"></i>
+                        <i class="fas fa-pause icon"></i>
+                        <span>Read Aloud</span>
+                    </button>
+                </section>
+                <!-- Important Formulae -->
+                <section id="important-formulae-content" class="content-section">
+                    <h2 class="glitch">Important Formulae</h2>
+                    <div class="formulae-container">
+                        <div class="formula-group">
+                            <h4>Basic Formulas</h4>
+                            <div class="formula-item">
+                                <strong>1) Loss% = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">Loss</span>
+                                    <span class="denominator">C.P.</span>
+                                </div>
+                                <span> × 100</span>
+                            </div>
+                            <div class="formula-item">
+                                <strong>2) Profit% = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">Profit</span>
+                                    <span class="denominator">C.P.</span>
+                                </div>
+                                <span> × 100</span>
+                            </div>
+                        </div>
+
+                        <div class="formula-group">
+                            <h4>When shopkeeper earns profit:</h4>
+                            <div class="formula-item">
+                                <strong>3) Cost Price = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">100</span>
+                                    <span class="denominator">(100 + Gain%)</span>
+                                </div>
+                                <span> × S.P.</span>
+                                <small>(Given: Gain% and selling price of an article)</small>
+                            </div>
+                            <div class="formula-item">
+                                <strong>Selling Price = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">(100 + Gain%)</span>
+                                    <span class="denominator">100</span>
+                                </div>
+                                <span> × C.P.</span>
+                                <small>(Given: Gain% and cost price of an article)</small>
+                            </div>
+                        </div>
+
+                        <div class="formula-group">
+                            <h4>When shopkeeper incurs loss:</h4>
+                            <div class="formula-item">
+                                <strong>4) Cost Price = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">100</span>
+                                    <span class="denominator">(100 - Loss%)</span>
+                                </div>
+                                <span> × S.P.</span>
+                                <small>(Given: Loss% and selling price of an article)</small>
+                            </div>
+                            <div class="formula-item">
+                                <strong>Selling Price = </strong>
+                                <div class="fraction">
+                                    <span class="numerator">(100 - Loss%)</span>
+                                    <span class="denominator">100</span>
+                                </div>
+                                <span> × C.P.</span>
+                                <small>(Given: Loss% and cost price of an article)</small>
+                            </div>
+                        </div>
+
+                        <div class="formula-group">
+                            <h4>Quick Tips and Tricks</h4>
+                            <div class="tips-list">
+                                <p><strong>1)</strong> Profit = (S.P.) > (C.P.)</p>
+                                <p><strong>2)</strong> Loss = (S.P.) < (C.P.)</p>
+                                <p><strong>3)</strong> If profit earned by selling an article is 25%, then S.P. = 125% of C.P.</p>
+                                <p><strong>4)</strong> If an article is sold at a loss of 30%, then S.P. = 70% of C.P.</p>
+                                <p><strong>5)</strong> A shopkeeper sells two similar items A and B. If A is sold at a gain of x% and B is sold at a loss of x%, then shopkeeper always incurs a loss given by:</p>
+                                <div class="complex-formula">
+                                    Loss% = <div class="fraction"><span class="numerator">x²</span><span class="denominator">100</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="read-aloud-btn" data-state="idle" aria-label="Read important formulae aloud">
+                        <i class="fas fa-play icon"></i>
+                        <i class="fas fa-pause icon"></i>
+                        <span>Read Aloud</span>
+                    </button>
+                </section>
+                <!-- Quick Tips and Tricks (locked) -->
+                <section id="quick-tips-content" class="content-section locked">
+                    <h2 class="glitch">Quick Tips and Tricks</h2>
+                    <div class="tips-list">
+                        <p><strong>1)</strong> Profit = (S.P.) > (C.P.)</p>
+                        <p><strong>2)</strong> Loss = (S.P.) < (C.P.)</p>
+                        <p><strong>3)</strong> If profit earned by selling an article is 25%, then S.P. = 125% of C.P.</p>
+                        <p><strong>4)</strong> If an article is sold at a loss of 30%, then S.P. = 70% of C.P.</p>
+                        <p><strong>5)</strong> A shopkeeper sells two similar items A and B. If A is sold at a gain of x% and B is sold at a loss of x%, then shopkeeper always incurs a loss given by:</p>
+                        <div class="complex-formula">
+                            Loss% = <div class="fraction"><span class="numerator">x²</span><span class="denominator">100</span></div>
+                        </div>
+                    </div>
+                    <button class="read-aloud-btn" data-state="idle" aria-label="Read quick tips aloud">
+                        <i class="fas fa-play icon"></i>
+                        <i class="fas fa-pause icon"></i>
+                        <span>Read Aloud</span>
+                    </button>
+                </section>
+                <!-- Question Variety (locked) -->
+                <section id="question-variety-content" class="content-section locked">
+                    <h2 class="glitch">Question Variety</h2>
+                    <p>This section is currently locked. You need more XP to unlock it.</p>
+                    <button class="read-aloud-btn" data-state="idle" aria-label="Read question variety aloud">
+                        <i class="fas fa-play icon"></i>
+                        <i class="fas fa-pause icon"></i>
+                        <span>Read Aloud</span>
+                    </button>
+                </section>
+            </div>
+            <div class="navigation-buttons">
+                <button class="nav-btn revisit-btn" onclick="previousSection()">
+                    <i class="fas fa-arrow-left"></i>
+                    Revisit
+                </button>
+                <button class="nav-btn stepup-btn" onclick="handleStepUp()">
+                    Step Up
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+    <div id="chatbotSider" class="chatbot-sider">
+        <div class="chatbot-sider-content">
+            <div class="chatbot-header">
+                <span class="chatbot-title">Ask Your Doubts Here</span>
+                <span class="chatbot-close">&times;</span>
+            </div>
+            <div id="chatHistory" class="chatbot-history">
+                <div class="chatbot-welcome">
+                    <h2>Hi,</h2>
+                    <p>How can I assist you today?</p>
+                    <ul>
+                        <li>Ask about Profit & Loss concepts</li>
+                        <li>Get explanations or shortcuts</li>
+                        <li>Request example problems</li>
+                    </ul>
+                </div>
+                </div>
+            <form class="chatbot-input-row" onsubmit="event.preventDefault(); sendChat();">
+                <div class="chatbot-input-wrapper">
+                    <textarea id="chatInput" rows="1" placeholder="Type your question..."></textarea>
+                    <button type="submit" class="send-btn" title="Send">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="chat-container">
+        <i class="fa-solid fa-brain"></i>
+    </div>
+
+    <div id="congratulationsModal" class="congratulations-modal" style="display:none;">
+        <div class="congratulations-content">
+            <h2>🎉 Congratulations!</h2>
+            <p>You've successfully completed the Profit & Loss tutorial!</p>
+            <div class="xp-earned">
+                <i class="fas fa-star"></i>
+                <span>You've earned 20 XP!</span>
+            </div>
+            <button class="continue-modal-btn" onclick="closeCongratulationsModal()">
+                Continue Learning
+            </button>
+        </div>
+    </div>
+
+    <div id="xpRequiredModal" class="congratulations-modal" style="display:none;">
+        <div class="congratulations-content">
+            <h2>🔒 Module Locked</h2>
+            <p>You need more XP to unlock the next module.</p>
+            <div class="xp-earned" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                <i class="fas fa-lock"></i>
+                <span>You need 100 XP more to unlock this module!</span>
+            </div>
+            <button class="continue-modal-btn" onclick="closeXpRequiredModal()">
+                Got it
+            </button>
+        </div>
+    </div>
+
+    <script src="demo.js"></script> 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Sidebar and Mobile Menu Logic ---
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav label'); // Changed to label as per HTML structure
+            const contentSections = document.querySelectorAll('.content-section'); // Get all content sections
+            const navRadioButtons = document.querySelectorAll('.sidebar-nav input[type="radio"]'); // Get radio buttons
+
+            // Function to show/hide content sections based on active nav item
+            function showSection(sectionId) {
+                contentSections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            }
+
+            // Add event listeners to sidebar navigation labels
+            sidebarLinks.forEach(label => {
+                label.addEventListener('click', function() {
+                    // Remove 'active' class from all nav items
+                    sidebarLinks.forEach(item => item.classList.remove('active'));
+                    // Add 'active' class to the clicked nav item
+                    this.classList.add('active');
+
+                    // Get the data-section attribute and show the corresponding content
+                    const sectionId = this.dataset.section + '-content'; // Append '-content' to match section IDs
+                    showSection(sectionId);
+
+                    // Stop current speech when navigating sections
+                    stopCurrentSpeech();
+                });
+            });
+
+            // Initialize the first section as active on load
+            if (sidebarLinks.length > 0) {
+                const initialSectionId = sidebarLinks[0].dataset.section + '-content';
+                showSection(initialSectionId);
+            }
+
+            // --- Voice Bot (Web Speech API) Logic ---
+            const synth = window.speechSynthesis;
+            const voiceSelect = document.getElementById('voiceSelect');
+            let voices = [];
+            let currentUtterance = null;
+
+            function populateVoiceList() {
+                voices = synth.getVoices();
+                voiceSelect.innerHTML = '<option value="">Select Voice</option>';
+                
+                if (voices.length === 0) {
+                    voiceSelect.innerHTML = '<option>No voices available</option>';
+                    return;
+                }
+
+                // Group voices by language
+                const voiceGroups = {};
+                voices.forEach(voice => {
+                    const lang = voice.lang.split('-')[0]; // Get language code (en, es, fr, etc.)
+                    if (!voiceGroups[lang]) {
+                        voiceGroups[lang] = [];
+                    }
+                    voiceGroups[lang].push(voice);
+                });
+
+                // Add voices grouped by language
+                Object.keys(voiceGroups).forEach(lang => {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.label = getLanguageName(lang);
+                    
+                    voiceGroups[lang].forEach(voice => {
+                        const option = document.createElement('option');
+                        option.textContent = `${voice.name} (${voice.lang})`;
+                        option.setAttribute('data-lang', voice.lang);
+                        option.setAttribute('data-name', voice.name);
+                        optgroup.appendChild(option);
+                    });
+                    
+                    voiceSelect.appendChild(optgroup);
+                });
+
+                // Set default voice (preferably English)
+                const defaultVoice = voices.find(voice => voice.lang.startsWith('en')) || voices[0];
+                if (defaultVoice) {
+                    voiceSelect.value = defaultVoice.name;
+                }
+            }
+
+            function getLanguageName(code) {
+                const languages = {
+                    'en': 'English',
+                    'es': 'Spanish',
+                    'fr': 'French',
+                    'de': 'German',
+                    'it': 'Italian',
+                    'pt': 'Portuguese',
+                    'ru': 'Russian',
+                    'ja': 'Japanese',
+                    'ko': 'Korean',
+                    'zh': 'Chinese',
+                    'hi': 'Hindi',
+                    'ar': 'Arabic'
+                };
+                return languages[code] || code.toUpperCase();
+            }
+
+            function stopCurrentSpeech() {
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+                document.querySelectorAll('.read-aloud-btn').forEach(btn => {
+                    btn.dataset.state = 'idle';
+                    btn.querySelector('span').textContent = 'Read Aloud';
+                });
+                currentUtterance = null;
+            }
+
+            function getTextToRead(section) {
+                const elementsToRead = section.querySelectorAll('h2, h3, h4, p, li');
+                const textArray = [];
+                
+                elementsToRead.forEach(el => {
+                    let text = el.textContent.trim();
+                    // Skip empty text and links
+                    if (text && !el.closest('a')) {
+                        textArray.push(text);
+                    }
+                });
+                
+                return textArray.join('. ');
+            }
+
+            document.querySelectorAll('.read-aloud-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const state = button.dataset.state;
+                    
+                    if (state === 'playing') {
+                        synth.pause();
+                        button.dataset.state = 'paused';
+                        button.querySelector('span').textContent = 'Resume';
+                        return;
+                    }
+                    
+                    if (state === 'paused') {
+                        synth.resume();
+                        button.dataset.state = 'playing';
+                        button.querySelector('span').textContent = 'Pause';
+                        return;
+                    }
+
+                    if (state === 'idle') {
+                        stopCurrentSpeech();
+
+                        const section = button.closest('.content-section');
+                        if (!section) return;
+                        
+                        const textToRead = getTextToRead(section);
+                        if (!textToRead.trim()) return;
+
+                        const utterance = new SpeechSynthesisUtterance(textToRead);
+                        
+                        // Get selected voice
+                        const selectedOption = voiceSelect.selectedOptions[0];
+                        if (selectedOption && selectedOption.getAttribute('data-name')) {
+                            const selectedVoiceName = selectedOption.getAttribute('data-name');
+                            const selectedVoice = voices.find(voice => voice.name === selectedVoiceName);
+                            if (selectedVoice) {
+                                utterance.voice = selectedVoice;
+                            }
+                        }
+
+                        // Set speech properties
+                        utterance.rate = 0.9; // Slightly slower for better comprehension
+                        utterance.pitch = 1.0;
+                        utterance.volume = 1.0;
+
+                        currentUtterance = utterance;
+
+                        utterance.onstart = () => {
+                            button.dataset.state = 'playing';
+                            button.querySelector('span').textContent = 'Pause';
+                        };
+
+                        utterance.onpause = () => {
+                            button.dataset.state = 'paused';
+                            button.querySelector('span').textContent = 'Resume';
+                        };
+                        
+                        utterance.onresume = () => {
+                            button.dataset.state = 'playing';
+                            button.querySelector('span').textContent = 'Pause';
+                        };
+
+                        utterance.onend = () => {
+                            button.dataset.state = 'idle';
+                            button.querySelector('span').textContent = 'Read Aloud';
+                            currentUtterance = null;
+                        };
+
+                        utterance.onerror = (event) => {
+                            console.error('Speech synthesis error:', event);
+                            button.dataset.state = 'idle';
+                            button.querySelector('span').textContent = 'Read Aloud';
+                            currentUtterance = null;
+                        };
+                        
+                        synth.speak(utterance);
+                    }
+                });
+            });
+
+            // Initialize voice list
+            populateVoiceList();
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = populateVoiceList;
+            }
+
+            // Stop audio if user navigates away
+            window.addEventListener('beforeunload', stopCurrentSpeech);
+
+            // Chatbot modal functions (these were previously inline onclicks)
+            const chatbotSider = document.getElementById('chatbotSider');
+            const chatbotCloseBtn = document.querySelector('.chatbot-close');
+            const chatContainerBtn = document.querySelector('.chat-container');
+
+            if (chatContainerBtn) {
+                chatContainerBtn.addEventListener('click', () => {
+                    chatbotSider.classList.add('open');
+                });
+            }
+
+            if (chatbotCloseBtn) {
+                chatbotCloseBtn.addEventListener('click', () => {
+                    chatbotSider.classList.remove('open');
+                });
+            }
+
+            // // Simple modal control for congratulations/XP modals
+            // function closeCongratulationsModal() {
+            //     document.getElementById('congratulationsModal').style.display = 'none';
+            // }
+
+            // function closeXpRequiredModal() {
+            //     document.getElementById('xpRequiredModal').style.display = 'none';
+            // }
+
+            // window.closeCongratulationsModal = closeCongratulationsModal; // Make accessible globally for onclick
+            // window.closeXpRequiredModal = closeXpRequiredModal; // Make accessible globally for onclick
+
+            // Navigation buttons (dummy functions as their logic isn't provided)
+            // window.previousSection = function() {
+            //     alert('Revisit button clicked! Implement your previous section logic here.');
+            // };
+
+            // window.handleStepUp = function() {
+            //     // Example of showing a modal, replace with your actual step-up logic
+            //     document.getElementById('xpRequiredModal').style.display = 'flex'; // Or 'congratulationsModal'
+            // };
+            // ...existing code...
+// window.handleStepUp = function() {
+//     // Show the congratulations modal instead of XP modal
+//     document.getElementById('congratulationsModal').style.display = 'flex';
+// };
+// ...existing code...
+// ...existing code...
+
+// Keep track of which section is currently active
+let currentSectionIndex = 0;
+const sectionOrder = [
+    'videos-blog-content',
+    'important-terms-content',
+    'important-formulae-content'
+    // Add more section IDs here if needed
+];
+
+// Show congratulations modal on Step Up
+window.handleStepUp = function() {
+    document.getElementById('congratulationsModal').style.display = 'flex';
+};
+// ...existing code...
+
+window.previousSection = function() {
+    // Find the current active section
+    const activeSection = document.querySelector('.content-section.active');
+    const currentId = activeSection ? activeSection.id : null;
+    const idx = sectionOrder.indexOf(currentId);
+
+    // Move to previous section if possible
+    if (idx > 0) {
+        const prevSectionId = sectionOrder[idx - 1];
+        // Activate the previous sidebar nav item
+        const prevNav = document.querySelector(`.sidebar-nav [data-section="${prevSectionId.replace('-content','')}"]`);
+        if (prevNav) {
+            prevNav.click();
+        }
+    }
+};
+// ...existing code...
+
+// On Continue Learning, go to next section (if any)
+window.closeCongratulationsModal = function() {
+    document.getElementById('congratulationsModal').style.display = 'none';
+
+    // Find the current active section
+    const activeSection = document.querySelector('.content-section.active');
+    const currentId = activeSection ? activeSection.id : null;
+    const idx = sectionOrder.indexOf(currentId);
+
+    // Move to next section if possible
+    if (idx !== -1 && idx < sectionOrder.length - 1) {
+        const nextSectionId = sectionOrder[idx + 1];
+        // Activate the next sidebar nav item
+        const nextNav = document.querySelector(`.sidebar-nav [data-section="${nextSectionId.replace('-content','')}"]`);
+        if (nextNav) {
+            nextNav.click();
+        }
+    }
+};
+// ...existing code...
+        });
+        
+    </script>
+   
+</body>
+</html>

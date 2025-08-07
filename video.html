@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope&display=swap;">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+body{
+    width: 100%;
+    height: 100svh;
+}
+/* .parent{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: black;
+} */
+video {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+object-fit: cover;
+z-index: -1;
+}
+
+
+button {
+    font-family: poppins, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    padding: 15px 45px;
+    /* New gaming button shape */
+    border-radius: 12px 25px 12px 25px / 35% 60% 40% 65%;
+    position: relative;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    top: 92svh;
+    left: 44svw;
+    border: none;
+    background: linear-gradient(to left, rgb(110, 177, 244), rgb(110, 189, 249));
+    cursor: pointer;
+    overflow: hidden;
+
+    /* Initially hidden */
+    opacity: 0;
+    pointer-events: none;
+
+    /* After 7 seconds: show with riseUp animation */
+    animation:
+        showUp 0.7s ease forwards 7s,
+        pulse 3s ease-in-out infinite 7.7s;
+    transition: background 0.3s ease, border-radius 0.3s ease, transform 0.3s ease;
+}
+
+/* Shining effect using a pseudo-element */
+button::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 50%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(25deg) translateX(-100%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+    filter: blur(5px);
+}
+
+/* On hover, move the shining effect across the button */
+button:hover::before {
+    transform: rotate(25deg) translateX(300%);
+}
+
+/* Hover shape transformation to a more aggressive gaming style */
+button:hover {
+    border-radius: 5px 45px 5px 45px / 20% 80% 20% 80%;
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* Pulse keyframes */
+@keyframes pulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.1);
+    }
+}
+
+/* Show-up animation for initial appearance */
+@keyframes showUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+        pointer-events: none;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+    </style>
+</head>
+<body>
+<div class="video">
+    <video autoplay muted playsinline  id="bg-video">
+  <source src="WhatsApp Video 2025-07-28 at 22.47.02_38aeb327.mp4" type="video/mp4" />
+</video>
+<a href="new.html"><button>LETS GO</button></a>
+</div>
+
+</body>
+</html> 

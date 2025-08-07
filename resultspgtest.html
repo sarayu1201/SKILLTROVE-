@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz Result - Skill Trove</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <style>
+    /* CSS is the same as the original file */
+    * { box-sizing: border-box; padding: 0; margin: 0;}
+    html, body { min-height: 100vh; background: linear-gradient(-45deg, #cdeeff, #e6f7ff, #bbd2ee, #b3e6ff); background-size: 400% 400%; animation: gradientMove 12s ease-in-out infinite; font-family: system-ui, sans-serif; color: #2478be; overflow-x: hidden; }
+    @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    nav.navbar { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: rgba(255,255,255,0.93); box-shadow: 0 2px 18px #5eb8ff13; display: flex; justify-content: space-between; align-items: center; padding: 0 2vw; z-index: 20; }
+    .navbar .logo { font-weight: bold; font-size: 1.45em; letter-spacing: 1.5px; color: #2478be; }
+    .navbar .coins { display: flex; align-items: center; font-weight: 600; font-size: 1.1em; color: #1b668c; gap: 6px; padding: 6px 16px; background: rgba(229,243,255,0.67); border-radius: 14px; box-shadow: 0 1px 5px #cbe6ff44; position: relative; overflow: visible; }
+    .coin-img { width: 21px; height: 21px; background-color: #FFD700; border-radius: 50%; border: 2px solid #e6b800; box-shadow: 0 0 2px #e6b800; display: inline-block; }
+    main { width: 100%; min-height: 100vh; padding: 90px 20px 40px 20px; max-width: 100vw; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; overflow-x: hidden; }
+    .result-card { background: rgba(255,255,255,0.95); border-radius: 15px; box-shadow: 0 8px 30px rgba(80, 160, 240, 0.1), 0 2px 10px rgba(80, 160, 240, 0.05); padding: 30px; max-width: 600px; width: 100%; margin-top: 0px; box-sizing: border-box; }
+    .all-content { transition: margin-top .5s; width: 100%; max-width: 100%; box-sizing: border-box; }
+    section { margin-bottom: 2em; box-sizing: border-box; max-width: 100%; }
+    .card-toggle { display: none; }
+    .congrats-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(240,250,255,0.95); display: flex; align-items: center; justify-content: center; z-index: 99; transition: opacity 0.4s; }
+    #close-congrats:checked ~ .congrats-overlay { display: none !important; }
+    .congrats-card { z-index: 100; width: 94vw; max-width: 420px; margin: 0; background: linear-gradient(107deg, #e7f8ff 80%, #d5eaff 100%); border-radius: 0 0 20px 20px; box-shadow: 0 6px 20px #aad8ff26, 0 2px 12px #b6e4ff22; border-bottom: 2px solid #a9d7ff3e; padding: 35px 0 24px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; justify-content: center; text-align: center; transition: max-height .45s, opacity .5s, margin .2s; opacity: 1; position: relative; animation: cardDrop 0.6s; box-sizing: border-box; }
+    @keyframes cardDrop { 0% { opacity: 0; transform: translateY(-40px);} 100% { opacity: 1; transform: translateY(0);} }
+    .congrats-coin { display: flex; align-items: center; gap: 12px; justify-content: center; }
+    .congrats-coin .coin-img { width: 28px; height: 28px; border-width: 3px; box-shadow: 0 0 4px #e6b800; }
+    .plus-coins { font-size: 1.55em; font-weight: 700; color: #28b65e; letter-spacing: 1.2px; }
+    .btn { padding: 0.72em 2em; border-radius: 8px; font-weight: 600; font-size: 1.1em; cursor: pointer; border: none; box-shadow: 0 4px 14px #6ac6ff25; transition: background-color 0.15s, transform 0.1s, box-shadow 0.14s; user-select: none; color: white; background: linear-gradient(90deg,#41a4ff 10%,#50d0fc 90%); margin-top: 8px; outline:0;text-decoration: none; }
+    .btn:active { background: #2478be; transform: scale(0.97); box-shadow: 0 2px 9px #4a9bedaa; }
+    .performance-list { list-style: none; margin: 0; padding-left: 0; font-size: 1em; line-height: 1.4; }
+    .performance-list li { margin-bottom: 0.3em; display: flex; justify-content: space-between; align-items: center;}
+    .correct-icon { color: #28b65e; font-weight:700; font-size:1.2em; margin-left:6px; }
+    .incorrect-icon { color: #e24c4c; font-weight:700; font-size:1.2em; margin-left:6px; }
+    .section-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 1em; color: #1c5d8a; margin:0; }
+    .section-stats > div { flex-grow: 1; background: #d2ebff99; border-radius: 9px; padding: 0.55em 1em; text-align: center; min-width: 90px; font-weight: 600; letter-spacing: 0.04em; flex-shrink:1; word-break:break-word; }
+    .peer-stats, .personal-feedback p, .share-section, .achievement-badge { font-weight: 600; }
+    .review-section .btn + .btn { margin-left: 10px; background: white; border: 2px solid #50a1f8; color: #208cd4; box-shadow: none; }
+    .review-section .btn + .btn:active { background: #e6f2ff; }
+    .share-section { border-top: 2px solid #a9d7ff3d; padding-top: 1.3em; color: #2478be; font-size: 1.02em; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; user-select: none; box-sizing: border-box; }
+    .share-button { display: inline-flex; align-items: center; gap: 6px; padding: 0.35em 0.95em; border-radius: 6px; font-weight: 600; font-size: 0.92em; cursor: pointer; text-decoration: none; color: white; }
+    .share-button.whatsapp { background: #25d366; }
+    .share-button.twitter { background: #1da1f2; }
+    blockquote.quote { border-left: 4px solid #28b65e; margin: 3em 0 1.5em; padding-left: 1em; font-style: italic; font-weight: 700; font-size: 1.07em; color: #337f46; max-width: 460px; }
+    .achievement-badge { display: inline-block; background: linear-gradient(45deg, #28b65e, #0f4a2e); color: white; padding: 1.2em 2em; font-size: 1.2em; border-radius: 14px; box-shadow: 0 0 12px #1f6b3baa; margin-bottom: 2em; user-select: none; }
+    .certificate-btn { background: linear-gradient(90deg, #41a4ff 10%, #50d0fc 90%); color: white; font-weight: 600; font-size: 1.1em; padding: 0.7em 2.6em; border: none; border-radius: 8px; box-shadow: 0 4px 14px #6ac6ff25; cursor: pointer; user-select: none; display: inline-block; margin-bottom: 2em; text-decoration: none; text-align: center; }
+    .certificate-btn:active { background: #2478be; transform: scale(0.98);}
+    form.feedback-form { background: #e9f5ff; padding: 1em 1.3em; border-radius: 14px; box-shadow: 0 1px 10px #a9d7ff3c; max-width: 100%; box-sizing: border-box; }
+    form.feedback-form label { font-weight: 600; margin-bottom: 6px; display: block; color: #2c6aa6; }
+    form.feedback-form textarea { width: 100%; resize: vertical; border-radius: 7px; border: 1.8px solid #a9d7ff73; box-shadow: inset 0 2px 5px #99bbff61; padding: 8px 10px; font-size: 1em; font-family: system-ui, sans-serif; outline-offset: 2px; min-height: 80px; margin-bottom: 12px; transition: border-color 0.32s ease; box-sizing: border-box; }
+    form.feedback-form textarea:focus { border-color: #3ca7e7; box-shadow: 0 0 6px #4fa6ff9a;}
+    form.feedback-form button { cursor: pointer; font-weight: 600; font-size: 1.03em; padding: 0.6em 1.6em; border-radius: 9px; background: #3ca7e7; color: white; border: none; box-shadow: 0 4px 13px #62b5ff62; transition: background-color 0.24s ease, box-shadow 0.32s ease; user-select: none; }
+    form.feedback-form button:active { background-color: #1c76cc; box-shadow: 0 3px 9px #1763aa; transform: scale(0.97);}
+    @media (max-width:1200px) { main { padding-left:0; padding-right:0;} .result-card { margin: 0 auto; } }
+    @media (max-width:830px){ .section-stats { flex-direction: column; } }
+    @media (max-width:600px) { main { padding: 64px 10px 14px 10px; } html, body, main { font-size: 15px; } .navbar { height: 52px; } .coin-img { width:20px; height:20px; border-width:2px;} .congrats-card { max-width: 98vw; padding: 18px 0 18px 0;} .congrats-overlay { padding:0; } .question-accuracy-placeholder { font-size: 0.99em; padding: 1.1em 0.5em; } .result-card { padding: 20px; border-radius: 10px; } }
+    @media (max-width:500px){ .section-stats >div { min-width: 60px; font-size: 0.92em;} .achievement-badge {padding:8px 5vw;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar" role="navigation" aria-label="Primary navigation">
+    <div class="logo">Skill Trove</div>
+    <div class="coins" id="navbar-coins" aria-label="Your coin balance">
+      <span style="font-size:1.18em; margin-right:4px;" class="nb-coins">120</span>
+      <span class="coin-img" aria-hidden="true"></span>
+    </div>
+  </nav>
+  <main>
+    <input type="checkbox" class="card-toggle" id="close-congrats" autocomplete="off"/>
+    <div class="congrats-overlay">
+      <section class="congrats-card">
+        <h2>Congratulations!</h2>
+        <div class="congrats-coin">
+          <span class="coin-img" aria-hidden="true"></span>
+          <span class="plus-coins">+20 Coins</span>
+        </div>
+        <label for="close-congrats" style="margin-top:14px;">
+          <span class="btn" tabindex="0">Okay</span>
+        </label>
+      </section>
+    </div>
+
+    <div class="result-card">
+        <div class="all-content">
+            <section aria-label="Performance breakdown">
+                <h3>Your Performance</h3>
+                <ul class="performance-list">
+                    <li>Correct Answers: <strong>6/10</strong> <span class="correct-icon">&#10004;</span></li>
+                    <li>Incorrect Answers: <strong>4/10</strong> <span class="incorrect-icon">&#10006;</span></li>
+                    <li>Accuracy: <strong>70%</strong></li>
+                    <li>Time Taken: <strong>5m 30s</strong></li>
+                </ul>
+            </section>
+            <section aria-label="Section wise performance">
+                <h3>Section-wise Accuracy</h3>
+                <div class="section-stats">
+                    <div>Number Series: 75%</div>
+                    <div>Algebra: 60%</div>
+                    <div>Logical Reasoning: 80%</div>
+                </div>
+            </section>
+            <section class="peer-stats">
+                <p>You scored higher than <strong>75%</strong> of users!</p>
+            </section>
+            <section class="personal-feedback"><h3>Tips for You</h3>
+                <p>Great job on pattern-based questions! Consider practicing more on Algebra to improve your score.</p>
+            </section>
+            <section class="review-section">
+                <a href="./levelspage.html" class="btn">Try Next Quiz</a>
+                <button class="btn" style="background:#fff; color:#208cd4; border: 2px solid #50a0f9; box-shadow:none;">Review My Answers</button>
+            </section>
+            <blockquote class="quote">
+                “Practice does not make perfect. Only perfect practice makes perfect.” — Vince Lombardi
+            </blockquote>
+            <section style="text-align:center; margin-bottom: 2em;">
+                <div class="achievement-badge">New Level Unlocked!</div>
+            </section>
+            <section style="margin-bottom: 2em; text-align:center;">
+                <a href="#" class="certificate-btn">📄 Download Certificate</a>
+            </section>
+            <section>
+                <form class="feedback-form" action="#" method="post" novalidate>
+                    <label for="feedback-text">Tell us about your quiz experience:</label>
+                    <textarea id="feedback-text" name="feedback" placeholder="Your comments here..." required></textarea>
+                    <button type="submit">Submit</button>
+                </form>
+            </section>
+        </div>
+    </div>
+  </main>
+  <script src="quiz-logic.js"></script>
+</body>
+</html>

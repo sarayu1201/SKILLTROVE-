@@ -1,0 +1,110 @@
+/* --- DARK MODE & THEME TOGGLE STYLES --- */
+
+/* 1. Define Dark Mode Colors */
+body.dark-mode {
+    --light: #1a1a2e; /* Dark background */
+    --dark: #f8f9fa;  /* Light text */
+    --gray: #a9a9a9;
+    --light-gray: #2c2c3e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .hero,
+body.dark-mode .features,
+body.dark-mode .badges {
+    background-color: #121212;
+}
+
+body.dark-mode .stats,
+body.dark-mode .feature-card,
+body.dark-mode .module-card,
+body.dark-mode .leaderboard,
+body.dark-mode .step-content,
+body.dark-mode #ai-chat-widget,
+body.dark-mode #ai-chat-widget header,
+body.dark-mode #input-area {
+    background-color: var(--light-gray);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .resp-header,
+body.dark-mode .menu {
+    background: #2c2c3e;
+}
+
+body.dark-mode .menu li a,
+body.dark-mode #ai-chat-widget header h1 {
+    color: #f0f0f0;
+}
+
+/* 2. Style the Toggle Switch */
+.theme-switch-wrapper {
+    position: absolute;
+    right: 200px; /* Adjust as needed */
+    top: 25px;
+    display: flex;
+    align-items: center;
+    z-index: 21;
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 34px;
+    position: relative;
+    width: 60px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background-color: #ccc;
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    transition: .4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.slider.round { border-radius: 34px; }
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    z-index: 5;
+}
+
+.slider.round:before { border-radius: 50%; }
+
+input:checked + .slider { background-color: var(--primary); }
+
+input:checked + .slider:before { transform: translateX(26px); }
+
+.slider .fa-sun, .slider .fa-moon {
+    color: #f0f0f0;
+    font-size: 16px;
+}
+
+/* Responsive adjustments for the toggle switch */
+@media (max-width: 768px) {
+    .theme-switch-wrapper {
+        right: 170px;
+        top: 18px;
+    }
+}
+@media (max-width: 480px) {
+    .theme-switch-wrapper {
+        right: 120px;
+        top: 12px;
+    }
+}
